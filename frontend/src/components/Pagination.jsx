@@ -56,7 +56,7 @@ const Pagination = ({ pagination, onPageChange }) => {
             disabled={page === '...'}
             className={`px-3 py-2 rounded-lg transition ${
               page === currentPage
-                ? 'bg-primary-600 text-white'
+                ? 'bg-blue-600 text-white'
                 : page === '...'
                 ? 'cursor-default'
                 : 'border border-gray-300 hover:bg-gray-50'

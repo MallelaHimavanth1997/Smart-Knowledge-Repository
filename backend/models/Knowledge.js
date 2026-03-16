@@ -89,6 +89,21 @@ const knowledgeSchema = new mongoose.Schema(
       default: false,
       index: true,
     },
+    // RAG - Vector embeddings for semantic search
+    embeddings: {
+      type: [Number],
+      default: null,
+      select: false, // Don't include in normal queries
+    },
+    embeddingsModel: {
+      type: String,
+      default: null,
+    },
+    embeddingsProcessed: {
+      type: Boolean,
+      default: false,
+      index: true,
+    },
     views: {
       type: Number,
       default: 0,

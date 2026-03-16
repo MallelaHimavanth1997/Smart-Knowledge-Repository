@@ -9,6 +9,7 @@ import Search from './pages/Search'
 import Analytics from './pages/Analytics'
 import Settings from './pages/Settings'
 import WebImport from './pages/WebImport'
+import ChatAssistant from './pages/ChatAssistant'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import NotFound from './pages/NotFound'
@@ -24,6 +25,7 @@ function App() {
           <Route index element={<Dashboard />} />
           <Route path="search" element={<Search />} />
           <Route path="web-import" element={<WebImport />} />
+          <Route path="chat" element={<ChatAssistant />} />
           <Route path="knowledge/:id" element={<KnowledgeDetails />} />
           
           <Route

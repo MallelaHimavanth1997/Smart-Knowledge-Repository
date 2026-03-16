@@ -174,7 +174,7 @@ const Settings = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`w-full flex items-center space-x-3 px-6 py-4 text-left transition ${
                   activeTab === tab.id
-                    ? 'bg-primary-600 text-white'
+                    ? 'bg-blue-600 text-white'
                     : 'text-gray-700 hover:bg-gray-50'
                 }`}
               >
@@ -213,7 +213,7 @@ const Settings = () => {
                       )}
                     </div>
                     <div className="flex flex-col space-y-2">
-                      <label className="cursor-pointer inline-flex items-center space-x-2 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition">
+                      <label className="cursor-pointer inline-flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
                         <FiUpload />
                         <span>Upload Photo</span>
                         <input
@@ -345,7 +345,7 @@ const Settings = () => {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="px-6 py-3 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {loading ? 'Saving...' : 'Save Changes'}
                     </button>
@@ -435,7 +435,7 @@ const Settings = () => {
                           onClick={() => setPreferences({ ...preferences, theme })}
                           className={`p-4 border-2 rounded-lg transition ${
                             preferences.theme === theme
-                              ? 'border-primary-600 bg-primary-50'
+                              ? 'border-blue-600 bg-blue-50'
                               : 'border-gray-300 hover:border-gray-400'
                           }`}
                         >
@@ -454,7 +454,7 @@ const Settings = () => {
                         type="checkbox"
                         checked={preferences.emailNotifications}
                         onChange={(e) => setPreferences({ ...preferences, emailNotifications: e.target.checked })}
-                        className="w-5 h-5 text-primary-600 rounded focus:ring-primary-500"
+                        className="w-5 h-5 text-blue-600 rounded focus:ring-primary-500"
                       />
                       <div>
                         <span className="font-medium text-gray-800">Email Notifications</span>
@@ -483,7 +483,7 @@ const Settings = () => {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="px-6 py-3 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {loading ? 'Saving...' : 'Save Preferences'}
                     </button>
@@ -497,7 +497,7 @@ const Settings = () => {
           {activeTab === 'account' && (
             <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="bg-white rounded-lg shadow-md p-6 text-center">
-                <div className="text-3xl font-bold text-primary-600">{user?.stats?.knowledgeCreated || 0}</div>
+                <div className="text-3xl font-bold text-blue-600">{user?.stats?.knowledgeCreated || 0}</div>
                 <div className="text-gray-600 mt-1">Knowledge Created</div>
               </div>
               <div className="bg-white rounded-lg shadow-md p-6 text-center">

@@ -49,19 +49,19 @@ const Dashboard = () => {
       {/* Quick Stats */}
       {pagination && (
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <div className="text-3xl font-bold text-primary-600">
+          <div className="bg-white border border-gray-200 shadow-md p-6 rounded-lg">
+            <div className="text-3xl font-bold text-blue-600">
               {pagination.totalItems}
             </div>
             <div className="text-gray-600">Total Knowledge Items</div>
           </div>
-          <div className="bg-white p-6 rounded-lg shadow-md">
+          <div className="bg-white border border-gray-200 shadow-md p-6 rounded-lg">
             <div className="text-3xl font-bold text-green-600">
               {pagination.totalPages}
             </div>
             <div className="text-gray-600">Pages</div>
           </div>
-          <div className="bg-white p-6 rounded-lg shadow-md">
+          <div className="bg-white border border-gray-200 shadow-md p-6 rounded-lg">
             <div className="text-3xl font-bold text-purple-600">
               {pagination.itemsPerPage}
             </div>
@@ -75,7 +75,7 @@ const Dashboard = () => {
         <div className="mb-6">
           <Link
             to="/create"
-            className="inline-flex items-center space-x-2 px-6 py-3 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition shadow-md"
+            className="inline-flex items-center space-x-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition shadow-md"
           >
             <FiPlus size={20} />
             <span>Create New Knowledge</span>
@@ -118,7 +118,7 @@ const Dashboard = () => {
           {user && (
             <Link
               to="/create"
-              className="inline-flex items-center space-x-2 px-6 py-3 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition"
+              className="inline-flex items-center space-x-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
             >
               <FiPlus />
               <span>Create Knowledge</span>

@@ -1,5 +1,6 @@
 const knowledgeRepository = require('../repositories/knowledgeRepository');
 const aiService = require('./aiService');
+const vectorRepository = require('../repositories/vectorRepository');
 const logger = require('../config/logger');
 
 /**
@@ -17,9 +18,14 @@ class KnowledgeService {
       // Create knowledge first
       const knowledge = await knowledgeRepository.create(knowledgeData);
 
-      // Process with AI in background (non-blocking)
+      // Process with AI and generate embeddings in background (non-blocking)
       this.processKnowledgeWithAI(knowledge._id, knowledgeData.content).catch((error) => {
         logger.error(`Background AI processing failed for knowledge ${knowledge._id}: ${error.message}`);
+      });
+
+      // Generate embeddings in background (non-blocking)
+      this.generateEmbeddings(knowledge._id).catch((error) => {
+        logger.error(`Background embedding generation failed for knowledge ${knowledge._id}: ${error.message}`);
       });
 
       return knowledge;
@@ -53,6 +59,24 @@ class KnowledgeService {
       logger.info(`AI processing completed for knowledge ${knowledgeId}`);
     } catch (error) {
       logger.error(`AI processing error for knowledge ${knowledgeId}: ${error.message}`);
+      throw error;
+    }
+  }
+
+  /**
+   * Generate embeddings for knowledge article
+   * @param {String} knowledgeId
+   * @returns {Promise<void>}
+   */
+  async generateEmbeddings(knowledgeId) {
+    try {
+      logger.info(`Starting embedding generation for knowledge ${knowledgeId}`);
+
+      await vectorRepository.generateAndStoreEmbeddings(knowledgeId);
+
+      logger.info(`Embedding generation completed for knowledge ${knowledgeId}`);
+    } catch (error) {
+      logger.error(`Embedding generation error for knowledge ${knowledgeId}: ${error.message}`);
       throw error;
     }
   }
@@ -112,15 +136,21 @@ class KnowledgeService {
         throw new Error('Knowledge not found');
       }
 
-      // If content changed, reprocess with AI
+      // If content changed, reprocess with AI and regenerate embeddings
       if (updateData.content && updateData.content !== knowledge.content) {
         updateData.aiProcessed = false;
+        updateData.embeddingsProcessed = false;
         
         const updated = await knowledgeRepository.update(id, updateData);
         
         // Reprocess with AI in background
         this.processKnowledgeWithAI(id, updateData.content).catch((error) => {
           logger.error(`Background AI reprocessing failed: ${error.message}`);
+        });
+
+        // Regenerate embeddings in background
+        this.generateEmbeddings(id).catch((error) => {
+          logger.error(`Background embedding regeneration failed: ${error.message}`);
         });
 
         return updated;

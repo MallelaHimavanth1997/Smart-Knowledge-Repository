@@ -40,7 +40,7 @@ const KnowledgeDetails = () => {
         <p className="text-gray-600 mb-6">{error || 'The requested knowledge does not exist.'}</p>
         <Link
           to="/"
-          className="inline-flex items-center space-x-2 px-6 py-3 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition"
+          className="inline-flex items-center space-x-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
         >
           <FiArrowLeft />
           <span>Back to Dashboard</span>
@@ -54,7 +54,7 @@ const KnowledgeDetails = () => {
       {/* Back Button */}
       <Link
         to="/"
-        className="inline-flex items-center space-x-2 text-primary-600 hover:text-primary-700 mb-6"
+        className="inline-flex items-center space-x-2 text-blue-600 hover:text-blue-700 mb-6"
       >
         <FiArrowLeft />
         <span>Back to Dashboard</span>
@@ -172,7 +172,7 @@ const KnowledgeDetails = () => {
           <div className="p-8 bg-gray-50 border-t border-gray-200 flex justify-end">
             <button
               onClick={() => navigate(`/edit/${knowledge._id}`)}
-              className="flex items-center space-x-2 px-6 py-3 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition"
+              className="flex items-center space-x-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
             >
               <FiEdit />
               <span>Edit Knowledge</span>

@@ -140,7 +140,7 @@ const Analytics = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         <div className="bg-white p-6 rounded-lg shadow-md">
           <div className="text-sm text-gray-600 mb-1">Total Knowledge</div>
-          <div className="text-3xl font-bold text-primary-600">
+          <div className="text-3xl font-bold text-blue-600">
             {analytics.total}
           </div>
         </div>
@@ -207,7 +207,7 @@ const Analytics = () => {
           {analytics.trendingTags.map((item, index) => (
             <div
               key={index}
-              className="px-4 py-2 bg-primary-50 text-primary-700 rounded-full text-sm font-medium"
+              className="px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-medium"
             >
               #{item.tag} ({item.count})
             </div>
@@ -230,7 +230,7 @@ const Analytics = () => {
                 <div className="font-medium text-gray-800">{item.title}</div>
                 <div className="text-sm text-gray-600">{item.category}</div>
               </div>
-              <div className="text-sm font-semibold text-primary-600">
+              <div className="text-sm font-semibold text-blue-600">
                 {item.views} views
               </div>
             </div>

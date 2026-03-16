@@ -2,76 +2,43 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #888;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #555;
-}
-
-/* Animation */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.fade-in {
-  animation: fadeIn 0.3s ease-in-out;
-}
-
-/* Skeleton loader */
-.skeleton {
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-  background-size: 200% 100%;
-  animation: loading 1.5s infinite;
-}
-
-@keyframes loading {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
-}
-
-/* Highlight matched text */
-.highlight {
-  background-color: #fef08a;
-  font-weight: 600;
-  padding: 2px 0;
-}
-
-/* Button focus styles */
 button:focus {
-  outline: 2px solid #0ea5e9;
+  outline: 2px solid #0a66c2;
   outline-offset: 2px;
 }
 
-/* Card hover effects */
+/* Card hover effects - LinkedIn style */
 .card-hover {
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
 }
 
 .card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1),
-    0 8px 10px -6px rgb(0 0 0 / 0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Input styles - LinkedIn style */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #0a66c2;
+  box-shadow: 0 0 0 1px #0a66c2;
+}
+
+/* Custom selection */
+::selection {
+  background: #b3d7ff;
+  color: #000;
+}
+
+::-moz-selection {
+  background: #b3d7ff;
+  color: #000;
+}
+
+/* LinkedIn blue gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #0a66c2 0%, #378fe9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }

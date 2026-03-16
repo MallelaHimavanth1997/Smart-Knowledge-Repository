@@ -34,7 +34,7 @@ class AIService {
       const startTime = Date.now();
       
       // Use the v1 inference API endpoint
-      const url = `https://api-inference.huggingface.co/models/${model}`;
+      const url = `https://router.huggingface.co/models/${model}`;
       
       const response = await axios.post(
         url,

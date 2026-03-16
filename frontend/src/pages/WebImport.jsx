@@ -197,8 +197,8 @@ const WebImport = () => {
       {/* Header */}
       <div className="mb-8">
         <div className="flex items-center space-x-3 mb-2">
-          <div className="p-3 bg-primary-100 rounded-lg">
-            <FiGlobe className="text-primary-600 text-2xl" />
+          <div className="p-3 bg-blue-100 rounded-lg">
+            <FiGlobe className="text-blue-600 text-2xl" />
           </div>
           <div>
             <h1 className="text-3xl font-bold text-gray-800">Web Import</h1>
@@ -219,7 +219,7 @@ const WebImport = () => {
               onClick={() => handleTabChange(tab.id)}
               className={`flex items-center space-x-2 px-4 py-3 font-medium transition-colors border-b-2 ${
                 activeTab === tab.id
-                  ? 'border-primary-600 text-primary-600'
+                  ? 'border-blue-600 text-blue-600'
                   : 'border-transparent text-gray-600 hover:text-gray-800'
               }`}
             >
@@ -282,7 +282,7 @@ const WebImport = () => {
                   <button
                     onClick={handleImportUrl}
                     disabled={loading}
-                    className="flex items-center space-x-2 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition disabled:opacity-50"
+                    className="flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition disabled:opacity-50"
                   >
                     {loading ? <Spinner size="small" /> : <FiDownload />}
                     <span>Import</span>
@@ -323,7 +323,7 @@ const WebImport = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex items-center space-x-2 px-6 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition disabled:opacity-50"
+                  className="flex items-center space-x-2 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition disabled:opacity-50"
                 >
                   {loading ? <Spinner size="small" /> : <FiSearch />}
                   <span>Search</span>
@@ -358,7 +358,7 @@ const WebImport = () => {
                             href={result.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center space-x-1 text-primary-600 hover:underline"
+                            className="flex items-center space-x-1 text-blue-600 hover:underline"
                           >
                             <FiExternalLink />
                             <span>View Original</span>
@@ -368,7 +368,7 @@ const WebImport = () => {
                       <button
                         onClick={() => handleImportFromUrl(result.url)}
                         disabled={loading}
-                        className="ml-4 px-4 py-2 bg-primary-600 text-white text-sm rounded-lg hover:bg-primary-700 transition disabled:opacity-50"
+                        className="ml-4 px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition disabled:opacity-50"
                       >
                         Import
                       </button>
@@ -407,7 +407,7 @@ const WebImport = () => {
                     className="border border-gray-200 rounded-lg p-5 hover:border-primary-300 hover:shadow-md transition"
                   >
                     <div className="flex items-start justify-between mb-3">
-                      <span className="bg-primary-100 text-primary-700 text-xs font-semibold px-3 py-1 rounded-full">
+                      <span className="bg-blue-100 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full">
                         {topic.category}
                       </span>
                       {topic.trending && (
@@ -428,7 +428,7 @@ const WebImport = () => {
                         href={topic.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center space-x-1 text-sm text-gray-600 hover:text-primary-600 transition"
+                        className="flex items-center space-x-1 text-sm text-gray-600 hover:text-blue-600 transition"
                       >
                         <FiExternalLink />
                         <span>View Source</span>
@@ -436,7 +436,7 @@ const WebImport = () => {
                       <button
                         onClick={() => handleImportFromUrl(topic.url)}
                         disabled={loading}
-                        className="ml-auto px-4 py-2 bg-primary-600 text-white text-sm rounded-lg hover:bg-primary-700 transition disabled:opacity-50"
+                        className="ml-auto px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition disabled:opacity-50"
                       >
                         Import Topic
                       </button>
@@ -521,7 +521,7 @@ const WebImport = () => {
                 <button
                   onClick={handleImportFromPreview}
                   disabled={loading}
-                  className="flex items-center space-x-2 px-6 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition disabled:opacity-50"
+                  className="flex items-center space-x-2 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition disabled:opacity-50"
                 >
                   {loading ? <Spinner size="small" /> : <FiCheck />}
                   <span>Import Knowledge</span>
